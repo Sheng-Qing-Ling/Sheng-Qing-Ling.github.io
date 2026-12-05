@@ -1,0 +1,21 @@
+baseURL = "https://sheng-qing-ling.github.io/"
+locale = "zh-CN"
+title = "｢盛清泠｣的博客"
+theme = "hugo-theme-stack"
+
+# Theme i18n support
+# See i18n folder for available languages
+defaultContentLanguage = "zh"
+# Set hasCJKLanguage to true if DefaultContentLanguage is a CJK language
+# This will make .Summary and .WordCount behave correctly
+hasCJKLanguage         = true
+
+# 站点不再使用分类和标签，停止生成 taxonomy / term 页面
+disableKinds = ["taxonomy", "term"]
+
+[pagination]
+    pagerSize = 3
+
+[permalinks]
+    post = "/p/:slug/"
+    page = "/:slug/"

@@ -1,0 +1,99 @@
+/*
+ * 站点自定义样式
+ *
+ * 主题的 assets/scss/style.scss 末尾有 @import "custom.scss"，
+ * 所以这里写的内容会覆盖主题默认值（主题默认值见
+ * themes/hugo-theme-stack/assets/scss/variables.scss）。
+ *
+ * 背景色由 CSS 变量 --body-background 控制，浅色/深色通过
+ * <html data-scheme="light|dark"> 区分。
+ */
+
+/*
+ * 背景光晕放在固定的 body::before 上，整体做缓慢的漂移 + 缩放。
+ * 颜色参数保持原样，只是让画面动起来。
+ */
+:root[data-scheme="light"] body {
+    background-color: #fcfcff;
+}
+
+:root[data-scheme="dark"] body {
+    background-color: #040406;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-repeat: no-repeat;
+}
+
+:root[data-scheme="light"] body::before {
+    background-color: #fcfcff;
+    background-image:
+        radial-gradient(ellipse 55% 45% at 12% 8%, rgba(255, 120, 190, 0.22), transparent 68%),
+        radial-gradient(ellipse 50% 42% at 88% 12%, rgba(110, 200, 255, 0.20), transparent 68%),
+        radial-gradient(ellipse 55% 45% at 18% 88%, rgba(180, 140, 255, 0.18), transparent 68%),
+        radial-gradient(ellipse 55% 45% at 82% 84%, rgba(100, 235, 185, 0.18), transparent 68%),
+        radial-gradient(ellipse 45% 38% at 50% 50%, rgba(255, 200, 130, 0.10), transparent 70%),
+        linear-gradient(125deg, rgba(255, 150, 200, 0.10) 0%, rgba(140, 220, 255, 0.08) 30%, rgba(150, 255, 220, 0.08) 65%, rgba(255, 210, 150, 0.10) 100%);
+}
+
+:root[data-scheme="dark"] body::before {
+    background-color: #040406;
+    background-image:
+        radial-gradient(ellipse 95% 85% at 8% 6%, rgba(255, 45, 150, 0.18), rgba(255, 45, 150, 0) 86%),
+        radial-gradient(ellipse 90% 80% at 92% 8%, rgba(0, 210, 255, 0.16), rgba(0, 210, 255, 0) 86%),
+        radial-gradient(ellipse 95% 85% at 10% 94%, rgba(140, 80, 255, 0.17), rgba(140, 80, 255, 0) 86%),
+        radial-gradient(ellipse 95% 85% at 90% 92%, rgba(0, 230, 160, 0.13), rgba(0, 230, 160, 0) 86%),
+        radial-gradient(ellipse 80% 70% at 50% 48%, rgba(255, 170, 50, 0.08), rgba(255, 170, 50, 0) 88%),
+        linear-gradient(130deg, rgba(255, 45, 150, 0.05) 0%, rgba(0, 210, 255, 0.04) 30%, rgba(0, 230, 160, 0.04) 65%, rgba(255, 170, 50, 0.04) 100%);
+    background-blend-mode: screen;
+}
+
+/*
+ * 卡片样式：参考 Illusion 首页 fancy-quote 的毛玻璃
+ * 极低透明度的暖色渐变 + 16px 背景模糊 + 3rem 大圆角 + 细边框，无阴影。
+ */
+:root {
+    --glass-card-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.12) 100%);
+    --glass-card-border: rgba(255, 255, 255, 1.00);
+    --card-border-radius: 3rem;
+}
+
+:root[data-scheme="dark"] {
+    --glass-card-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 100%);
+    --glass-card-border: rgba(255, 255, 255, 0.12);
+}
+
+:is(
+    .article-list article,
+    .article-list--compact,
+    .article-list--tile article,
+    .main-article,
+    .section-card,
+    .pagination,
+    .widget--toc,
+    .article-toc details,
+    .widget.archives .widget-archive--list,
+    .search-form input
+) {
+    background: var(--glass-card-bg);
+    border: 1px solid var(--glass-card-border);
+    box-shadow: none;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+}
+
+/* 侧边栏小卡片和控件用 1.5rem 圆角，避免过度圆润 */
+:is(
+    .widget--toc,
+    .article-toc details,
+    .widget.archives .widget-archive--list,
+    .search-form input,
+    .pagination
+) {
+    border-radius: 1.5rem;
+}
